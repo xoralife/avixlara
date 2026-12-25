@@ -3,11 +3,8 @@
 import type React from "react"
 import { motion } from "framer-motion"
 import { useMemo, useState, useCallback, useEffect, useRef, createContext, useContext } from "react"
-import { Volume2, VolumeX } from "lucide-react"
 
 interface AudioContextType {
-  isMuted: boolean
-  toggleMute: () => void
   playClick: () => void
 }
 
@@ -18,7 +15,6 @@ function useSplitFlapAudio() {
 }
 
 export function SplitFlapAudioProvider({ children }: { children: React.ReactNode }) {
-  const [isMuted, setIsMuted] = useState(false)
   const audioContextRef = useRef<AudioContext | null>(null)
 
   const getAudioContext = useCallback(() => {
@@ -33,15 +29,12 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
   }, [])
 
   const triggerHaptic = useCallback(() => {
-    if (isMuted) return
     if (typeof navigator !== "undefined" && "vibrate" in navigator) {
       navigator.vibrate(10)
     }
-  }, [isMuted])
+  }, [])
 
   const playClick = useCallback(() => {
-    if (isMuted) return
-
     triggerHaptic()
 
     try {
@@ -49,7 +42,7 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
       if (!ctx) return
 
       if (ctx.state === "suspended") {
-        ctx.resume()
+        ctx.resume().catch(() => {})
       }
 
       const oscillator = ctx.createOscillator()
@@ -82,64 +75,45 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
     } catch {
       // Audio not supported
     }
-  }, [isMuted, getAudioContext, triggerHaptic])
+  }, [getAudioContext, triggerHaptic])
 
-  const toggleMute = useCallback(() => {
-    setIsMuted((prev) => !prev)
-    if (isMuted) {
-      try {
-        const ctx = getAudioContext()
-        if (ctx && ctx.state === "suspended") {
-          ctx.resume()
-        }
-      } catch {
-        // Audio not supported
-      }
-    }
-  }, [isMuted, getAudioContext])
-
-  // Browsers suspend Web Audio until the first user gesture; unlock on first interaction
+  // Try to start audio immediately and unlock on any user gesture if the browser suspends it.
   useEffect(() => {
+    const events = ["pointerdown", "keydown", "touchstart", "click", "mousemove"] as const
+    let removed = false
+
+    const detach = () => {
+      if (removed) return
+      removed = true
+      events.forEach((event) => window.removeEventListener(event, unlock))
+    }
+
     const unlock = () => {
       try {
         const ctx = getAudioContext()
-        if (ctx && ctx.state === "suspended") {
+        if (!ctx) return
+        if (ctx.state === "suspended") {
           ctx.resume()
+            .then(() => {
+              if (ctx.state === "running") detach()
+            })
+            .catch(() => {})
+        } else if (ctx.state === "running") {
+          detach()
         }
       } catch {
         // Audio not supported
       }
-      window.removeEventListener("pointerdown", unlock)
-      window.removeEventListener("keydown", unlock)
     }
 
-    window.addEventListener("pointerdown", unlock)
-    window.addEventListener("keydown", unlock)
-    return () => {
-      window.removeEventListener("pointerdown", unlock)
-      window.removeEventListener("keydown", unlock)
-    }
+    unlock()
+    events.forEach((event) => window.addEventListener(event, unlock, { passive: true }))
+    return detach
   }, [getAudioContext])
 
-  const value = useMemo(() => ({ isMuted, toggleMute, playClick }), [isMuted, toggleMute, playClick])
+  const value = useMemo(() => ({ playClick }), [playClick])
 
   return <SplitFlapAudioContext.Provider value={value}>{children}</SplitFlapAudioContext.Provider>
-}
-
-export function SplitFlapMuteToggle({ className = "" }: { className?: string }) {
-  const audio = useSplitFlapAudio()
-  if (!audio) return null
-
-  return (
-    <button
-      onClick={audio.toggleMute}
-      className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors duration-200 ${className}`}
-      aria-label={audio.isMuted ? "Unmute sound effects" : "Mute sound effects"}
-    >
-      {audio.isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-      <span>{audio.isMuted ? "Sound Off" : "Sound On"}</span>
-    </button>
-  )
 }
 
 interface SplitFlapTextProps {
