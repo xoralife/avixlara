@@ -52,16 +52,16 @@ export function TestimonialsSection() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12 border-t border-border/30"
+      className="relative py-20 md:py-24 pl-6 md:pl-28 pr-6 md:pr-12 border-t border-border/30"
     >
-      <div ref={headerRef} className="mb-16">
+      <div ref={headerRef} className="mb-10">
         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
           {testimonialsData.eyebrow}
         </span>
         <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
           {testimonialsData.title}
         </h2>
-        <p className="mt-6 max-w-md font-mono text-xs text-muted-foreground leading-relaxed">
+        <p className="mt-4 max-w-md font-mono text-xs text-muted-foreground leading-relaxed">
           {testimonialsData.intro}
         </p>
       </div>

@@ -168,7 +168,7 @@ export function SignalsSection() {
     <section
       id="signals"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col justify-center py-24 pl-6 md:pl-28"
+      className="relative min-h-screen flex flex-col justify-start pt-10 pb-8 md:pt-14 md:pb-10 pl-6 md:pl-28"
     >
       <div
         ref={cursorRef}
@@ -181,9 +181,9 @@ export function SignalsSection() {
       />
 
       {/* Section header */}
-      <div ref={headerRef} className="mb-16 pr-6 md:pr-12">
+      <div ref={headerRef} className="mb-8 md:mb-12 pr-6 md:pr-12">
         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">{servicesData.eyebrow}</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+        <h2 className="mt-3 md:mt-4 font-[var(--font-bebas)] text-4xl md:text-7xl tracking-tight">
           {servicesData.title.split("\n").map((line, i) => (
             <span key={i}>
               {i > 0 && <br />}
@@ -191,7 +191,9 @@ export function SignalsSection() {
             </span>
           ))}
         </h2>
-        <p className="mt-6 max-w-md font-mono text-xs text-muted-foreground leading-relaxed">{servicesData.intro}</p>
+        <p className="hidden md:block mt-6 max-w-md font-mono text-xs text-muted-foreground leading-relaxed">
+          {servicesData.intro}
+        </p>
       </div>
 
       {/* Horizontal scroll container */}
