@@ -24,7 +24,7 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
   const audioContextRef = useRef<AudioContext | null>(null)
   const [audioReadyVersion, setAudioReadyVersion] = useState(0)
   const [isAudioRunning, setIsAudioRunning] = useState(false)
-  const [isMuted, setIsMuted] = useState(false)
+  const [isMuted, setIsMuted] = useState(true)
   const unlockRef = useRef<() => void>(() => {})
 
   const getAudioContext = useCallback(() => {
@@ -138,14 +138,12 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
   const unlock = useCallback(() => unlockRef.current(), [])
 
   const toggleMute = useCallback(() => {
-    setIsMuted((prev) => {
-      if (prev) {
-        unlockRef.current()
-        setAudioReadyVersion((v) => v + 1)
-      }
-      return !prev
-    })
-  }, [])
+    if (isMuted) {
+      unlockRef.current()
+      setAudioReadyVersion((v) => v + 1)
+    }
+    setIsMuted((prev) => !prev)
+  }, [isMuted])
 
   const value = useMemo(
     () => ({ playClick, audioReadyVersion, unlock, isAudioRunning, isMuted, toggleMute }),
