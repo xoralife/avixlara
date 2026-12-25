@@ -1,0 +1,43 @@
+{
+  "eyebrow": "02 / SELECTED WORK",
+  "title": "WORK THAT WORKS.",
+  "intro": "A look at what we build across web, AI, design, marketing, content, and commerce.",
+  "items": [
+    {
+      "title": "Nova Commerce",
+      "medium": "Web Development",
+      "description": "Fast, scalable websites and online stores built to turn visitors into customers.",
+      "span": "col-span-2 row-span-2"
+    },
+    {
+      "title": "Always-On Agent",
+      "medium": "AI Automation & Chatbots",
+      "description": "WhatsApp and web AI agents handling support and leads around the clock.",
+      "span": "col-span-1 row-span-1"
+    },
+    {
+      "title": "Bold Identity",
+      "medium": "UI/UX & Graphic Design",
+      "description": "Brand identities and interfaces designed to be instantly recognizable.",
+      "span": "col-span-1 row-span-2"
+    },
+    {
+      "title": "Growth Sprint",
+      "medium": "Digital Marketing",
+      "description": "Meta and Google campaigns engineered for measurable leads and ROI.",
+      "span": "col-span-1 row-span-1"
+    },
+    {
+      "title": "Content Engine",
+      "medium": "Content & Social Media",
+      "description": "Consistent, engaging content and social management that builds real presence.",
+      "span": "col-span-2 row-span-1"
+    },
+    {
+      "title": "Frame to Cart",
+      "medium": "Video & E-commerce",
+      "description": "Video production and e-commerce systems that convert attention into revenue.",
+      "span": "col-span-1 row-span-1"
+    }
+  ]
+}

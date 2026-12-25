@@ -1,0 +1,27 @@
+{
+  "eyebrow": "03 / PROCESS",
+  "title": "HOW IT HAPPENS.",
+  "intro": "From first conversation to launch and scale — a clear path with no guesswork.",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Discover",
+      "description": "We understand your business, audience, and goals — then map the fastest route to results."
+    },
+    {
+      "number": "02",
+      "title": "Design",
+      "description": "Strategy, visuals, and systems come together in a clear plan you can approve before we build."
+    },
+    {
+      "number": "03",
+      "title": "Build",
+      "description": "Websites, AI agents, campaigns, and content — developed and tested with precision."
+    },
+    {
+      "number": "04",
+      "title": "Scale",
+      "description": "Launch, measure, and iterate. We keep improving what works and cut what doesn't."
+    }
+  ]
+}

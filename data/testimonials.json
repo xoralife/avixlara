@@ -1,0 +1,22 @@
+{
+  "eyebrow": "04 / CLIENTS",
+  "title": "TRUSTED BY BUILDERS.",
+  "intro": "Real partners, real outcomes. Replace these placeholders with your client quotes in data/testimonials.json.",
+  "items": [
+    {
+      "quote": "AVIXLARA rebuilt our website and set up WhatsApp AI support in under three weeks. Leads doubled and we never miss a customer message.",
+      "author": "A. Rahman",
+      "role": "Founder, Commerce Brand"
+    },
+    {
+      "quote": "From brand identity to Meta ads, everything finally feels like one coherent team. Clear communication and real results.",
+      "author": "S. Malik",
+      "role": "Director, Growth Studio"
+    },
+    {
+      "quote": "Their AI agents handle our repetitive support work around the clock. We focus on the business while the workflows run themselves.",
+      "author": "N. Khan",
+      "role": "Operations Lead"
+    }
+  ]
+}

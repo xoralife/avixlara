@@ -1,0 +1,40 @@
+{
+  "eyebrow": "09 / COLOPHON",
+  "title": "AVIXLARA.",
+  "columns": [
+    {
+      "heading": "Services",
+      "span": 2,
+      "items": [
+        "Web Development",
+        "AI & Chatbots",
+        "Digital Marketing",
+        "UI/UX & Design",
+        "Content & Social",
+        "Video & E-commerce"
+      ]
+    },
+    {
+      "heading": "Contact",
+      "span": 1,
+      "items": ["hello@avixlara.com", "Twitter/X"]
+    },
+    {
+      "heading": "Location",
+      "span": 1,
+      "items": ["Remote", "Worldwide"]
+    },
+    {
+      "heading": "Focus",
+      "span": 1,
+      "items": ["Strategy", "Execution", "Growth"]
+    },
+    {
+      "heading": "Availability",
+      "span": 1,
+      "items": ["New Projects Open", "24/7 AI Support"]
+    }
+  ],
+  "copyright": "© 2026 AVIXLARA. All rights reserved.",
+  "note": "Designed with intention. Built for growth."
+}

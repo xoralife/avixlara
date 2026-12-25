@@ -1,0 +1,17 @@
+{
+  "splitFlapText": "AVIXLARA",
+  "splitFlapSpeed": 80,
+  "verticalLabel": "AVIXLARA",
+  "headline": "All Digital. One Place.",
+  "description": "Social media handling, graphic designing, web development, and agent building — everything your brand needs online, built under one roof.",
+  "primaryCta": "View Our Work",
+  "primaryCtaHref": "#work",
+  "secondaryCta": "Explore Services",
+  "secondaryCtaHref": "#signals",
+  "versionTag": "v.01 / Experimental Build",
+  "stats": [
+    { "value": 50, "decimals": 0, "suffix": "+", "label": "Clients" },
+    { "value": 99.9, "decimals": 1, "suffix": "%", "label": "Satisfied Clients" },
+    { "value": 9, "decimals": 0, "suffix": "+", "label": "Countries" }
+  ]
+}

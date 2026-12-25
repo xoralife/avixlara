@@ -1,0 +1,38 @@
+{
+  "eyebrow": "05 / HOW WE WORK",
+  "title": "THE WAY WE BUILD.",
+  "items": [
+    {
+      "number": "01",
+      "tag": "SPEED",
+      "prefix": "BUILT TO ",
+      "highlight": "MOVE FAST",
+      "description": "Ship quickly, iterate faster. Momentum beats perfection every time.",
+      "align": "left"
+    },
+    {
+      "number": "02",
+      "tag": "CLARITY",
+      "prefix": "CLARITY OVER ",
+      "highlight": "NOISE",
+      "description": "Every design, message, and workflow has one clear job — and does it well.",
+      "align": "right"
+    },
+    {
+      "number": "03",
+      "tag": "SYSTEMS",
+      "prefix": "SYSTEMS, NOT ",
+      "highlight": "ONE-OFFS",
+      "description": "Repeatable engines for web, AI, and growth — not temporary fixes.",
+      "align": "left"
+    },
+    {
+      "number": "04",
+      "tag": "RESULTS",
+      "prefix": "RESULTS THAT ",
+      "highlight": "SHOW",
+      "description": "Measured outcomes, real leads, and visible growth. No vanity metrics.",
+      "align": "right"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "eyebrow": "01 / SERVICES CATEGORY",
+  "title": "Digital services\nbuilt for your business.",
+  "intro": "End-to-end execution across web, AI, marketing, design, content, and commerce — one team, one standard.",
+  "items": [
+    {
+      "tag": "WEB",
+      "title": "Web Development",
+      "note": "Modern, fast, and scalable websites built for your business.",
+      "items": [
+        "Next.js / React",
+        "WordPress",
+        "Custom Websites",
+        "Business Websites",
+        "Landing Pages",
+        "Web Applications",
+        "AI Websites"
+      ]
+    },
+    {
+      "tag": "AI",
+      "title": "AI Automation & Chatbots",
+      "note": "Automate your business and provide intelligent 24/7 customer support.",
+      "items": [
+        "AI Automation",
+        "AI Chatbots",
+        "WhatsApp Chatbots",
+        "AI Customer Support",
+        "AI Workflows",
+        "Lead Automation",
+        "AI Agents"
+      ]
+    },
+    {
+      "tag": "MARKETING",
+      "title": "Digital Marketing",
+      "note": "Grow your brand, reach more customers, and generate quality leads.",
+      "items": [
+        "Digital Marketing",
+        "Meta Ads",
+        "Google Ads",
+        "Lead Generation",
+        "Campaign Strategy",
+        "Social Media Marketing"
+      ]
+    },
+    {
+      "tag": "DESIGN",
+      "title": "UI/UX & Graphic Design",
+      "note": "Creative designs that make your brand look professional and memorable.",
+      "items": [
+        "UI/UX Design",
+        "Website Design",
+        "Graphic Design",
+        "Canva Design",
+        "Social Media Design",
+        "Brand Identity"
+      ]
+    },
+    {
+      "tag": "CONTENT",
+      "title": "Content & Social Media",
+      "note": "Build your online presence with engaging content and consistent social media.",
+      "items": [
+        "Content Writing",
+        "Social Media Management",
+        "Social Media Content",
+        "Copywriting",
+        "Content Strategy"
+      ]
+    },
+    {
+      "tag": "VIDEO",
+      "title": "Video & E-commerce",
+      "note": "Create engaging videos and build online businesses that can scale.",
+      "items": [
+        "Video Editing",
+        "AI Video Generation",
+        "E-commerce",
+        "Dropshipping",
+        "Product Content",
+        "Google Ads"
+      ]
+    }
+  ]
+}

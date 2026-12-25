@@ -1,0 +1,22 @@
+{
+  "eyebrow": "07 / TEAM",
+  "title": "THE PEOPLE BEHIND IT.",
+  "intro": "The minds building, designing, and scaling every project.",
+  "showImages": false,
+  "members": [
+    {
+      "name": "Abid Hussain",
+      "role": "Full Stack Web Developer + AI Automation",
+      "image": "/abid-hussain.jpeg",
+      "portfolio": "https://xoralife.vercel.app/?utm_source=chatgpt.com",
+      "buttonLabel": "PORTFOLIO"
+    },
+    {
+      "name": "Urooj",
+      "role": "UI Design + Graphic Designing",
+      "image": "/urooj.jpeg",
+      "portfolio": "https://mirzaurooj.lovable.app/?utm_source=chatgpt.com",
+      "buttonLabel": "PORTFOLIO"
+    }
+  ]
+}

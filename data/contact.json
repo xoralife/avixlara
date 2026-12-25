@@ -1,0 +1,25 @@
+{
+  "eyebrow": "08 / CONTACT",
+  "title": "LET'S BUILD.",
+  "description": "Tell us what you're working on. We'll reply with a clear plan and timeline.",
+  "email": "hello@avixlara.com",
+  "serviceOptions": [
+    "Web Development",
+    "AI Automation & Chatbots",
+    "Digital Marketing",
+    "UI/UX & Graphic Design",
+    "Content & Social Media",
+    "Video & E-commerce",
+    "Something Else"
+  ],
+  "labels": {
+    "name": "Your Name",
+    "email": "Email Address",
+    "service": "Service",
+    "message": "Project Details",
+    "submit": "Send Inquiry",
+    "sending": "Sending..."
+  },
+  "successMessage": "Message sent. We'll get back to you shortly.",
+  "errorMessage": "Could not send your message. Please email us directly."
+}

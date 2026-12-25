@@ -1,0 +1,18 @@
+{
+  "name": "AVIXLARA",
+  "title": "AVIXLARA — Digital Services Built for Your Business",
+  "description": "Social media handling, graphic designing, web development, and AI agent building — everything your brand needs online, built under one roof.",
+  "email": "hello@avixlara.com",
+  "nav": [
+    { "id": "hero", "label": "Index" },
+    { "id": "signals", "label": "Services" },
+    { "id": "work", "label": "Selected Work" },
+    { "id": "process", "label": "Process" },
+    { "id": "testimonials", "label": "Clients" },
+    { "id": "principles", "label": "Principles" },
+    { "id": "team", "label": "Team" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "copyright": "© 2026 AVIXLARA. All rights reserved.",
+  "footerNote": "Designed with intention. Built for growth."
+}
