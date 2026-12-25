@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ScrambleTextOnHover } from "@/components/scramble-text"
-import { SplitFlapText, SplitFlapAudioProvider } from "@/components/split-flap-text"
+import { SplitFlapText, SplitFlapAudioProvider, SplitFlapSoundIndicator } from "@/components/split-flap-text"
 import { AnimatedNoise } from "@/components/animated-noise"
 import { BitmapChevron } from "@/components/bitmap-chevron"
 import gsap from "gsap"
@@ -89,6 +89,9 @@ export function HeroSection() {
         <SplitFlapAudioProvider>
           <div className="relative">
             <SplitFlapText text={heroData.splitFlapText} speed={heroData.splitFlapSpeed} />
+            <div className="mt-4">
+              <SplitFlapSoundIndicator />
+            </div>
           </div>
         </SplitFlapAudioProvider>
 

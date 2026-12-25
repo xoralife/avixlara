@@ -3,10 +3,13 @@
 import type React from "react"
 import { motion } from "framer-motion"
 import { useMemo, useState, useCallback, useEffect, useRef, createContext, useContext } from "react"
+import { Volume2 } from "lucide-react"
 
 interface AudioContextType {
   playClick: () => void
   audioReadyVersion: number
+  unlock: () => void
+  isAudioRunning: boolean
 }
 
 const SplitFlapAudioContext = createContext<AudioContextType | null>(null)
@@ -18,6 +21,8 @@ function useSplitFlapAudio() {
 export function SplitFlapAudioProvider({ children }: { children: React.ReactNode }) {
   const audioContextRef = useRef<AudioContext | null>(null)
   const [audioReadyVersion, setAudioReadyVersion] = useState(0)
+  const [isAudioRunning, setIsAudioRunning] = useState(false)
+  const unlockRef = useRef<() => void>(() => {})
 
   const getAudioContext = useCallback(() => {
     if (typeof window === "undefined") return null
@@ -93,6 +98,7 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
     }
 
     const onRunning = () => {
+      setIsAudioRunning(true)
       if (!notified) {
         notified = true
         setAudioReadyVersion((v) => v + 1)
@@ -118,14 +124,36 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
       }
     }
 
+    unlockRef.current = unlock
     unlock()
     events.forEach((event) => window.addEventListener(event, unlock, { passive: true }))
     return detach
   }, [getAudioContext])
 
-  const value = useMemo(() => ({ playClick, audioReadyVersion }), [playClick, audioReadyVersion])
+  const unlock = useCallback(() => unlockRef.current(), [])
+  const value = useMemo(
+    () => ({ playClick, audioReadyVersion, unlock, isAudioRunning }),
+    [playClick, audioReadyVersion, unlock, isAudioRunning],
+  )
 
   return <SplitFlapAudioContext.Provider value={value}>{children}</SplitFlapAudioContext.Provider>
+}
+
+export function SplitFlapSoundIndicator({ className = "" }: { className?: string }) {
+  const audio = useSplitFlapAudio()
+  if (!audio) return null
+
+  return (
+    <button
+      type="button"
+      onClick={audio.unlock}
+      className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors duration-200 ${className}`}
+      aria-label="Enable sound effects"
+    >
+      <Volume2 className="w-4 h-4" />
+      <span>Sound On</span>
+    </button>
+  )
 }
 
 interface SplitFlapTextProps {
