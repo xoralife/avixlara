@@ -18,7 +18,7 @@ function useSplitFlapAudio() {
 }
 
 export function SplitFlapAudioProvider({ children }: { children: React.ReactNode }) {
-  const [isMuted, setIsMuted] = useState(true)
+  const [isMuted, setIsMuted] = useState(false)
   const audioContextRef = useRef<AudioContext | null>(null)
 
   const getAudioContext = useCallback(() => {
@@ -97,6 +97,29 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
       }
     }
   }, [isMuted, getAudioContext])
+
+  // Browsers suspend Web Audio until the first user gesture; unlock on first interaction
+  useEffect(() => {
+    const unlock = () => {
+      try {
+        const ctx = getAudioContext()
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume()
+        }
+      } catch {
+        // Audio not supported
+      }
+      window.removeEventListener("pointerdown", unlock)
+      window.removeEventListener("keydown", unlock)
+    }
+
+    window.addEventListener("pointerdown", unlock)
+    window.addEventListener("keydown", unlock)
+    return () => {
+      window.removeEventListener("pointerdown", unlock)
+      window.removeEventListener("keydown", unlock)
+    }
+  }, [getAudioContext])
 
   const value = useMemo(() => ({ isMuted, toggleMute, playClick }), [isMuted, toggleMute, playClick])
 
