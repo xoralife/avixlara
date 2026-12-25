@@ -6,6 +6,7 @@ import { useMemo, useState, useCallback, useEffect, useRef, createContext, useCo
 
 interface AudioContextType {
   playClick: () => void
+  audioReadyVersion: number
 }
 
 const SplitFlapAudioContext = createContext<AudioContextType | null>(null)
@@ -16,6 +17,7 @@ function useSplitFlapAudio() {
 
 export function SplitFlapAudioProvider({ children }: { children: React.ReactNode }) {
   const audioContextRef = useRef<AudioContext | null>(null)
+  const [audioReadyVersion, setAudioReadyVersion] = useState(0)
 
   const getAudioContext = useCallback(() => {
     if (typeof window === "undefined") return null
@@ -77,15 +79,25 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
     }
   }, [getAudioContext, triggerHaptic])
 
-  // Try to start audio immediately and unlock on any user gesture if the browser suspends it.
+  // Start audio immediately when the animation begins; unlock on the first real user gesture
+  // if the browser suspends Web Audio, and notify the animation so it replays with sound.
   useEffect(() => {
-    const events = ["pointerdown", "keydown", "touchstart", "click", "mousemove"] as const
+    const events = ["pointerdown", "keydown", "touchstart", "click"] as const
     let removed = false
+    let notified = false
 
     const detach = () => {
       if (removed) return
       removed = true
       events.forEach((event) => window.removeEventListener(event, unlock))
+    }
+
+    const onRunning = () => {
+      if (!notified) {
+        notified = true
+        setAudioReadyVersion((v) => v + 1)
+      }
+      detach()
     }
 
     const unlock = () => {
@@ -95,11 +107,11 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
         if (ctx.state === "suspended") {
           ctx.resume()
             .then(() => {
-              if (ctx.state === "running") detach()
+              if (ctx.state === "running") onRunning()
             })
             .catch(() => {})
         } else if (ctx.state === "running") {
-          detach()
+          onRunning()
         }
       } catch {
         // Audio not supported
@@ -111,7 +123,7 @@ export function SplitFlapAudioProvider({ children }: { children: React.ReactNode
     return detach
   }, [getAudioContext])
 
-  const value = useMemo(() => ({ playClick }), [playClick])
+  const value = useMemo(() => ({ playClick, audioReadyVersion }), [playClick, audioReadyVersion])
 
   return <SplitFlapAudioContext.Provider value={value}>{children}</SplitFlapAudioContext.Provider>
 }
@@ -140,6 +152,16 @@ function SplitFlapTextInner({ text, className = "", speed = 50 }: SplitFlapTextP
     }, 1000)
     return () => clearTimeout(timer)
   }, [])
+
+  // Replay the split-flap animation the moment audio unlocks, so audio and animation start together
+  const lastReadyRef = useRef(audio?.audioReadyVersion ?? 0)
+  useEffect(() => {
+    const version = audio?.audioReadyVersion ?? 0
+    if (version > lastReadyRef.current) {
+      lastReadyRef.current = version
+      setAnimationKey((prev) => prev + 1)
+    }
+  }, [audio?.audioReadyVersion])
 
   return (
     <div
